@@ -104,7 +104,13 @@ def guard(req: RequestBody):
         except Exception:
             return block("cannot read")
 
-        return allow(text)
+        return {
+            "action": "allow",
+            "reason": "ok",
+             "result": {
+                     "content": text
+                    }
+            }
 
     elif req.tool == "fetch_url":
 
